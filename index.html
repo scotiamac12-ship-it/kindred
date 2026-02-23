@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindred — Dating Worth Trusting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-dark: #1C1410;
+    --terracotta: #C96B45;
+    --blush: #E8B4A2;
+    --sage: #7A9E87;
+    --gold: #D4A853;
+    --muted: #8A7A72;
+    --card-bg: #FFFFFF;
+    --border: rgba(28,20,16,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--warm-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(250,247,242,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--warm-dark);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--terracotta); font-style: italic; }
+
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul li a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--warm-dark); }
+
+  .nav-cta {
+    background: var(--warm-dark);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--terracotta) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,107,69,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { animation: fadeUp 0.9s ease both; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,107,69,0.1);
+    border: 1px solid rgba(201,107,69,0.25);
+    color: var(--terracotta);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--warm-dark);
+  }
+
+  h1 em { color: var(--terracotta); font-style: italic; }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(201,107,69,0.35);
+  }
+  .btn-primary:hover {
+    background: #b85c38;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,107,69,0.4);
+  }
+
+  .btn-secondary {
+    color: var(--warm-dark);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 0.7rem; }
+
+  .hero-visual {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .phone-mockup {
+    width: 280px;
+    background: var(--warm-dark);
+    border-radius: 40px;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 40px 80px rgba(28,20,16,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+    z-index: 1;
+  }
+
+  .phone-notch {
+    width: 80px; height: 20px;
+    background: #111;
+    border-radius: 100px;
+    margin: 0 auto 1.2rem;
+  }
+
+  .profile-card {
+    background: linear-gradient(160deg, #2A1F1A 0%, #1C1410 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .profile-img {
+    height: 240px;
+    background: linear-gradient(160deg, var(--blush) 0%, var(--terracotta) 60%, #8B3A20 100%);
+    display: flex; align-items: flex-end; padding: 1rem;
+    position: relative;
+  }
+
+  .profile-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(28,20,16,0.8));
+  }
+
+  .profile-pics {
+    display: flex; gap: 0.35rem; position: relative; z-index: 1;
+  }
+
+  .pic-dot {
+    height: 3px; border-radius: 2px;
+    background: rgba(255,255,255,0.4);
+    flex: 1;
+    transition: background 0.2s;
+  }
+  .pic-dot.active { background: white; }
+
+  .profile-info { padding: 1rem; }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    margin-bottom: 0.3rem;
+  }
+
+  .profile-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0; }
+
+  .tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  .profile-rating {
+    display: flex; align-items: center; gap: 0.3rem;
+    font-size: 0.78rem; color: var(--gold);
+    margin-top: 0.5rem;
+  }
+
+  .phone-actions {
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 1rem 0 0.5rem;
+  }
+
+  .action-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .action-btn:hover { transform: scale(1.1); }
+
+  .action-pass { background: rgba(255,255,255,0.06); }
+  .action-like { background: var(--terracotta); box-shadow: 0 4px 16px rgba(201,107,69,0.5); }
+  .action-super { background: rgba(212,168,83,0.15); color: var(--gold); }
+
+  .float-badge {
+    position: absolute;
+    background: white;
+    border-radius: 14px;
+    padding: 0.7rem 1rem;
+    box-shadow: 0 8px 30px rgba(28,20,16,0.15);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .float-1 { top: 20%; right: -30px; display: flex; align-items: center; gap: 0.5rem; }
+  .float-2 { bottom: 25%; left: -40px; display: flex; align-items: center; gap: 0.5rem; }
+
+  .float-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .fi-green { background: rgba(122,158,135,0.15); }
+  .fi-gold { background: rgba(212,168,83,0.15); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--warm-dark);
+    letter-spacing: -0.02em;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* TRUST STRIP */
+  .trust-strip {
+    background: var(--warm-dark);
+    padding: 1.5rem 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: rgba(250,247,242,0.6);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+
+  .trust-item span:first-child { font-size: 1rem; }
+
+  /* SECTIONS */
+  section { padding: 7rem 5%; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* FEATURES GRID */
+  .features { background: white; }
+
+  .features-header {
+    text-align: center;
+    max-width: 640px; margin: 0 auto 4rem;
+  }
+
+  .features-header .section-sub { margin: 0 auto; }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .feature-card {
+    background: white;
+    padding: 2.5rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .feature-card:hover { background: #FDF9F6; }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .fi-terra { background: rgba(201,107,69,0.1); }
+  .fi-sage { background: rgba(122,158,135,0.12); }
+  .fi-gold2 { background: rgba(212,168,83,0.12); }
+  .fi-blush { background: rgba(232,180,162,0.2); }
+  .fi-dark { background: rgba(28,20,16,0.07); }
+  .fi-muted { background: rgba(138,122,114,0.1); }
+
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-card p {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .feature-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(201,107,69,0.08);
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+  }
+
+  .feature-tag.green { color: var(--sage); background: rgba(122,158,135,0.1); }
+
+  /* VS SECTION */
+  .vs-section { background: var(--cream); }
+
+  .vs-header { text-align: center; max-width: 640px; margin: 0 auto 4rem; }
+
+  .vs-table {
+    max-width: 900px; margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .vs-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vs-row:last-child { border-bottom: none; }
+
+  .vs-header-row {
+    background: var(--warm-dark);
+    color: white;
+  }
+
+  .vs-cell {
+    padding: 1rem 1.2rem;
+    font-size: 0.87rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .vs-cell:first-child { justify-content: flex-start; font-weight: 400; color: var(--muted); }
+
+  .vs-header-row .vs-cell { font-weight: 500; font-size: 0.85rem; letter-spacing: 0.02em; }
+  .vs-header-row .vs-cell.highlight { color: var(--terracotta); }
+  .vs-header-row .vs-cell:first-child { color: rgba(250,247,242,0.5); }
+
+  .vs-row:nth-child(even) { background: rgba(250,247,242,0.5); }
+
+  .check { color: var(--sage); font-size: 1rem; }
+  .cross { color: #C96B6B; font-size: 0.9rem; }
+
+  /* HOW IT WORKS */
+  .how-section { background: white; }
+
+  .how-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 2rem; }
+
+  .step {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    opacity: 0.5; transition: opacity 0.3s;
+    cursor: default;
+  }
+
+  .step.active { opacity: 1; }
+
+  .step-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--warm-dark);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step.active .step-num { background: var(--terracotta); }
+
+  .step-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-content p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  .how-visual {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 2rem;
+    min-height: 460px;
+    display: flex; flex-direction: column; gap: 1rem;
+    border: 1px solid var(--border);
+  }
+
+  .pref-filter {
+    background: white;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+  }
+
+  .pref-filter label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    display: block; margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .pref-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .pref-chip {
+    padding: 0.35rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pref-chip.selected {
+    background: var(--warm-dark);
+    color: var(--cream);
+    border-color: var(--warm-dark);
+  }
+
+  .pref-chip.deal {
+    background: rgba(201,107,69,0.1);
+    color: var(--terracotta);
+    border-color: rgba(201,107,69,0.2);
+  }
+
+  .deal-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.7rem 1.2rem;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .toggle-pill {
+    width: 40px; height: 22px;
+    background: var(--terracotta);
+    border-radius: 100px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .toggle-pill::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 3px; right: 3px;
+    transition: transform 0.2s;
+  }
+
+  /* INCLUSIVITY */
+  .inclusive-section {
+    background: var(--warm-dark);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .inclusive-section h2 { color: var(--cream); }
+  .inclusive-section .section-sub { color: rgba(250,247,242,0.55); margin: 0 auto 3rem; }
+
+  .orientation-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0.6rem; max-width: 700px; margin: 0 auto 3rem;
+  }
+
+  .orient-chip {
+    padding: 0.55rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    border: 1px solid rgba(250,247,242,0.15);
+    color: rgba(250,247,242,0.65);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .orient-chip:hover {
+    border-color: rgba(201,107,69,0.5);
+    color: var(--cream);
+    background: rgba(201,107,69,0.1);
+  }
+
+  .orient-chip.special {
+    background: rgba(201,107,69,0.12);
+    border-color: rgba(201,107,69,0.3);
+    color: var(--blush);
+  }
+
+  /* STRIKE SYSTEM */
+  .strike-section { background: white; }
+
+  .strike-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start;
+    max-width: 1000px; margin: 0 auto;
+  }
+
+  .strike-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .strike-header {
+    padding: 1.5rem 2rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .strike-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+  }
+
+  .strike-body { padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  .strike-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.87rem;
+  }
+
+  .strike-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-warn { background: var(--gold); }
+  .dot-danger { background: var(--terracotta); }
+  .dot-ban { background: #C96B6B; }
+
+  .comment-mockup {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .comment-header {
+    padding: 1.2rem 1.5rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .private-badge {
+    background: rgba(201,107,69,0.1);
+    color: var(--terracotta);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 100px;
+    border: 1px solid rgba(201,107,69,0.2);
+  }
+
+  .comment-entry {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comment-entry:last-child { border-bottom: none; }
+
+  .comment-meta {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .anon-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--cream); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+  }
+
+  .comment-stars { color: var(--gold); font-size: 0.75rem; }
+
+  .comment-text { font-size: 0.85rem; color: var(--warm-dark); line-height: 1.5; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--terracotta);
+    padding: 6rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    color: white;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    max-width: 700px; margin: 0 auto 1rem;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem; max-width: 500px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: white;
+    color: var(--terracotta);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(28,20,16,0.2);
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(28,20,16,0.25); }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-dark);
+    color: rgba(250,247,242,0.5);
+    padding: 3rem 5%;
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 2rem; align-items: start;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--terracotta); font-style: italic; }
+
+  footer p { font-size: 0.8rem; line-height: 1.6; max-width: 260px; }
+
+  .footer-col h5 {
+    color: var(--cream);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col a {
+    display: block;
+    color: rgba(250,247,242,0.45);
+    text-decoration: none;
+    font-size: 0.82rem;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .revealed { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 6rem; }
+    .hero-visual { display: none; }
+    .feature-grid { grid-template-columns: 1fr 1fr; }
+    .vs-row { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .strike-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Kind<span>red</span></div>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#trust">Trust & Safety</a></li>
+    <li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">✦ Launching 2025</div>
+    <h1>Dating that finally <em>works</em> for everyone</h1>
+    <p class="hero-sub">No paywalls hiding your best matches. No boosting. No algorithms that bury real connections. Just honest, transparent matchmaking built on personality — not popularity.</p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+      <a href="#features" class="btn-secondary">See how it's different →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Free access to<br>standout matches</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Personality filters<br>& preferences</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">All</div>
+        <div class="stat-label">Sexual orientations<br>supported</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      <div class="profile-card">
+        <div class="profile-img">
+          <div class="profile-pics">
+            <div class="pic-dot active"></div>
+            <div class="pic-dot"></div>
+            <div class="pic-dot"></div>
+          </div>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">Alex, 28</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.45);">2.1 mi away · New York</div>
+          <div class="profile-tags">
+            <span class="tag">☕ Coffee nerd</span>
+            <span class="tag">🎸 Musician</span>
+            <span class="tag">🌱 Vegan</span>
+            <span class="tag">No kids</span>
+          </div>
+          <div class="profile-rating">
+            ★★★★½ &nbsp;<span style="color:rgba(255,255,255,0.4);font-size:0.72rem;">4.6 · 38 reviews</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-actions">
+        <div class="action-btn action-pass">✕</div>
+        <div class="action-btn action-like">♥</div>
+        <div class="action-btn action-super">⭐</div>
+      </div>
+    </div>
+
+    <div class="float-badge float-1">
+      <div class="float-icon fi-green">✔</div>
+      <div>
+        <div style="font-size:0.72rem;color:var(--muted);">Match score</div>
+        <div style="font-weight:600;color:var(--sage);">94% Compatible</div>
+      </div>
+    </div>
+
+    <div class="float-badge float-2">
+      <div class="float-icon fi-gold">★</div>
+      <div>
+        <div style="font-size:0.72rem;color:var(--muted);">Community rating</div>
+        <div style="font-weight:600;color:var(--gold);">Highly Reviewed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span>🔒</span><span>End-to-end encrypted</span></div>
+  <div class="trust-item"><span>🚫</span><span>Zero pay-to-win mechanics</span></div>
+  <div class="trust-item"><span>👁</span><span>No hidden profile suppression</span></div>
+  <div class="trust-item"><span>⚖️</span><span>Equal visibility for all</span></div>
+  <div class="trust-item"><span>🌈</span><span>Inclusive by design</span></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <div class="section-label">What sets us apart</div>
+    <h2>Built on fairness, not profit tricks</h2>
+    <p class="section-sub">Every feature was designed to help you find a genuine connection — not to drain your wallet or gamify loneliness.</p>
+  </div>
+
+  <div class="feature-grid reveal">
+    <div class="feature-card">
+      <div class="feature-icon fi-terra">🎯</div>
+      <h3>Deep Personality Filters</h3>
+      <p>Go beyond age and distance. Filter by attachment style, love language, political views, diet, religion, lifestyle habits, family plans, and 40+ more parameters that actually predict compatibility.</p>
+      <span class="feature-tag">40+ Filters</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-sage">♥</div>
+      <h3>No Paywall on Best Matches</h3>
+      <p>Your most compatible profiles and "standouts" are always free to view and connect with. We don't hide your best matches behind a subscription — that's just cruel.</p>
+      <span class="feature-tag green">Free Forever</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-gold2">★</div>
+      <h3>Google-Style Review System</h3>
+      <p>Users who've matched can leave anonymous star ratings and comments on profiles — visible to others but never to the person being rated. Honest feedback that improves everyone's safety.</p>
+      <span class="feature-tag">Private to Reviewer</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-blush">⚡</div>
+      <h3>Strike System</h3>
+      <p>Three strikes for bad behavior — harassment, deception, ghosting after dates — results in a permanent ban. We take community safety seriously and back it with real enforcement.</p>
+      <span class="feature-tag">Zero Tolerance</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-dark">📸</div>
+      <h3>Limited Pictures</h3>
+      <p>Max 6 photos. Forced to lead with personality, not a curated photo album. Paired with a written prompt system that reveals who someone actually is. Less swiping, more reading.</p>
+      <span class="feature-tag">Substance First</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-muted">🧠</div>
+      <h3>Engagement-Based Algorithm</h3>
+      <p>The app learns who you actually spend time on — who you re-read, who you message first, who you scroll slowly past. Your feed evolves based on your genuine behavior, not paid boosts.</p>
+      <span class="feature-tag green">No Boosting</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-terra">🚫</div>
+      <h3>No Hidden Attractive Profiles</h3>
+      <p>Every profile on Kindred has equal visibility. We don't suppress highly-liked profiles to create artificial scarcity or upsell. If someone is on Kindred, you can see them.</p>
+      <span class="feature-tag">Full Transparency</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-sage">🔧</div>
+      <h3>All Preferences as Deal Breakers</h3>
+      <p>Any preference you set — from smoking habits to political alignment — can be toggled as a hard deal breaker for free. No premium tier required to filter by what actually matters to you.</p>
+      <span class="feature-tag green">Free Feature</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon fi-gold2">🌈</div>
+      <h3>Fully Inclusive by Design</h3>
+      <p>Kindred supports all sexual orientations and gender identities from day one. Every feature, every filter, and every prompt is designed to feel natural for everyone — not as an afterthought.</p>
+      <span class="feature-tag">LGBTQ+ Inclusive</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="vs-section" id="compare">
+  <div class="vs-header reveal">
+    <div class="section-label">Side by side</div>
+    <h2>How we compare to the rest</h2>
+    <p class="section-sub" style="margin: 0 auto;">Other apps monetize your loneliness. We decided not to.</p>
+  </div>
+
+  <div class="vs-table reveal">
+    <div class="vs-row vs-header-row">
+      <div class="vs-cell">Feature</div>
+      <div class="vs-cell highlight">Kindred</div>
+      <div class="vs-cell">Hinge</div>
+      <div class="vs-cell">Tinder</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Standouts free to view</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">No profile boosting</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Community rating/reviews</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Strike/ban enforcement</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell">Partial</div>
+      <div class="vs-cell">Partial</div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">All preferences as free deal breakers</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">40+ personality filters</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell">Limited</div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">Equal visibility (no hiding attractive profiles)</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+      <div class="vs-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell">LGBTQ+ fully inclusive filters</div>
+      <div class="vs-cell"><span class="check">✓</span></div>
+      <div class="vs-cell">Partial</div>
+      <div class="vs-cell">Partial</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="how-grid">
+    <div>
+      <div class="section-label reveal">How it works</div>
+      <h2 class="reveal">A system designed for real connection</h2>
+      <div class="steps">
+        <div class="step active">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Build your full preference profile</h4>
+            <p>Set every preference you care about — lifestyle, values, goals, dealbreakers — all free. No upsells.</p>
+          </div>
+        </div>
+        <div class="step active">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>See your real matches immediately</h4>
+            <p>The most compatible profiles appear at the top. No hidden "premium" tier gatekeeping who you can meet.</p>
+          </div>
+        </div>
+        <div class="step active">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>The algorithm learns from your behavior</h4>
+            <p>It watches who you re-read, who you engage with, who you message — and improves your feed accordingly.</p>
+          </div>
+        </div>
+        <div class="step active">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Community keeps everyone accountable</h4>
+            <p>Reviews and the strike system ensure the people you meet are who they say they are.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-visual reveal">
+      <div style="font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Preference Builder</div>
+
+      <div class="pref-filter">
+        <label>Relationship Goal</label>
+        <div class="pref-options">
+          <div class="pref-chip selected">Long-term</div>
+          <div class="pref-chip">Casual</div>
+          <div class="pref-chip">Marriage-minded</div>
+          <div class="pref-chip">Unsure</div>
+        </div>
+      </div>
+
+      <div class="pref-filter">
+        <label>Lifestyle</label>
+        <div class="pref-options">
+          <div class="pref-chip selected">Vegan / Vegetarian</div>
+          <div class="pref-chip">Non-smoker</div>
+          <div class="pref-chip selected">Active</div>
+          <div class="pref-chip">Homebody</div>
+          <div class="pref-chip">Night owl</div>
+        </div>
+      </div>
+
+      <div class="pref-filter">
+        <label>Values</label>
+        <div class="pref-options">
+          <div class="pref-chip selected">No kids</div>
+          <div class="pref-chip">Liberal</div>
+          <div class="pref-chip selected">Atheist / Agnostic</div>
+          <div class="pref-chip">Monogamous</div>
+        </div>
+      </div>
+
+      <div class="deal-toggle">
+        <span style="font-size:0.85rem;">Mark all selected as <strong>deal breakers</strong></span>
+        <div class="toggle-pill"></div>
+      </div>
+
+      <div style="display:flex;gap:0.5rem;align-items:center;font-size:0.78rem;color:var(--sage);background:rgba(122,158,135,0.08);padding:0.7rem 1rem;border-radius:12px;border:1px solid rgba(122,158,135,0.15);">
+        <span>✔</span> All preferences active as free deal breakers
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSIVITY -->
+<section class="inclusive-section" id="trust">
+  <div class="section-label" style="color:var(--blush);">Built for everyone</div>
+  <h2 class="reveal">Every orientation. Every identity. Welcome.</h2>
+  <p class="section-sub reveal">Kindred was designed from day one for all sexual orientations and gender identities. Our filters, prompts, and matching logic work for everyone — not just the default.</p>
+
+  <div class="orientation-grid reveal">
+    <div class="orient-chip special">Gay</div>
+    <div class="orient-chip special">Lesbian</div>
+    <div class="orient-chip special">Bisexual</div>
+    <div class="orient-chip special">Pansexual</div>
+    <div class="orient-chip">Queer</div>
+    <div class="orient-chip">Heterosexual</div>
+    <div class="orient-chip">Asexual</div>
+    <div class="orient-chip">Demisexual</div>
+    <div class="orient-chip">Non-binary</div>
+    <div class="orient-chip">Transgender</div>
+    <div class="orient-chip">Intersex</div>
+    <div class="orient-chip">Genderfluid</div>
+    <div class="orient-chip">Two-Spirit</div>
+    <div class="orient-chip">Aromantic</div>
+    <div class="orient-chip special">+ more</div>
+  </div>
+</section>
+
+<!-- STRIKE + REVIEW -->
+<section class="strike-section">
+  <div style="text-align:center;max-width:640px;margin:0 auto 4rem;" class="reveal">
+    <div class="section-label">Safety & accountability</div>
+    <h2>We enforce standards, not lip service</h2>
+    <p class="section-sub" style="margin:0 auto;">The dating app industry has a safety problem. We're fixing it with real consequences and transparent community feedback.</p>
+  </div>
+
+  <div class="strike-grid reveal">
+    <div>
+      <div class="strike-card">
+        <div class="strike-header">
+          <span style="font-size:1.2rem;">⚡</span>
+          <h3>The Strike System</h3>
+        </div>
+        <div class="strike-body">
+          <div class="strike-item">
+            <div class="strike-dot dot-warn"></div>
+            <span><strong>Strike 1:</strong> Warning + temporary feature restriction</span>
+          </div>
+          <div class="strike-item">
+            <div class="strike-dot dot-danger"></div>
+            <span><strong>Strike 2:</strong> 30-day suspension + mandatory review</span>
+          </div>
+          <div class="strike-item">
+            <div class="strike-dot dot-ban"></div>
+            <span><strong>Strike 3:</strong> Permanent ban, no reinstatement</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;line-height:1.6;padding-top:0.8rem;border-top:1px solid var(--border);">
+            Triggers include: harassment, unsolicited explicit content, catfishing, date manipulation, ghosting after confirmed plans, and abuse of the report feature.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="comment-mockup">
+        <div class="comment-header">
+          <span>🔒</span> Community Reviews
+          <span class="private-badge">Private from subject</span>
+        </div>
+        <div class="comment-entry">
+          <div class="comment-meta">
+            <div class="anon-avatar">👤</div>
+            Anonymous user &nbsp;·&nbsp; Matched 3 weeks ago
+          </div>
+          <div class="comment-stars">★★★★★</div>
+          <p class="comment-text">Genuinely kind, showed up on time, exactly as described in their profile. Felt very safe.</p>
+        </div>
+        <div class="comment-entry">
+          <div class="comment-meta">
+            <div class="anon-avatar">👤</div>
+            Anonymous user &nbsp;·&nbsp; Matched 2 months ago
+          </div>
+          <div class="comment-stars">★★★★☆</div>
+          <p class="comment-text">Great conversation, respectful throughout. Profile photos were accurate. Would recommend connecting.</p>
+        </div>
+        <div class="comment-entry">
+          <div class="comment-meta">
+            <div class="anon-avatar">👤</div>
+            Anonymous user &nbsp;·&nbsp; Matched 4 months ago
+          </div>
+          <div class="comment-stars">★★★☆☆</div>
+          <p class="comment-text">Nice enough but wasn't upfront about still living with an ex. Heads up for others.</p>
+        </div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:0.8rem;text-align:center;line-height:1.5;">
+        Reviews are permanently anonymous. The profile owner never sees them, but future matches do.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / WAITLIST -->
+<section class="cta-section" id="waitlist">
+  <h2 class="reveal">Ready for dating that's actually fair?</h2>
+  <p class="reveal">Join the waitlist. Be first in line when we launch. No spam, no gimmicks — just a notification when Kindred is live.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;" class="reveal">
+    <a href="#" class="cta-btn">Join the Waitlist — It's Free</a>
+  </div>
+  <div style="margin-top:1.5rem;font-size:0.82rem;color:rgba(255,255,255,0.55);">Available on iOS & Android · Launching 2025</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Kind<span>red</span></div>
+    <p>Dating built on transparency, fairness, and genuine connection. No dark patterns. Ever.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Product</h5>
+    <a href="#">Features</a>
+    <a href="#">How it Works</a>
+    <a href="#">Safety</a>
+    <a href="#">Pricing</a>
+  </div>
+  <div class="footer-col">
+    <h5>Company</h5>
+    <a href="#">About</a>
+    <a href="#">Blog</a>
+    <a href="#">Press</a>
+    <a href="#">Careers</a>
+  </div>
+  <div class="footer-col">
+    <h5>Legal</h5>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Community Guidelines</a>
+    <a href="#">Safety Center</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('revealed'); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Chip toggle demo
+  document.querySelectorAll('.pref-chip').forEach(chip => {
+    chip.addEventListener('click', () => chip.classList.toggle('selected'));
+  });
+
+  // Toggle pill demo
+  document.querySelector('.toggle-pill').addEventListener('click', function() {
+    this.style.background = this.style.background === 'rgb(122, 158, 135)' ? 'var(--terracotta)' : 'rgb(122, 158, 135)';
+  });
+</script>
+
+</body>
+</html>
